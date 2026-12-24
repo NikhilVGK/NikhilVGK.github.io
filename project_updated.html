@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Venkata Ganesh Konatham | Software Development Engineer</title>
+<meta name="description" content="Software Development Engineer building web and mobile applications, Python workflows and REST API integrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --ink: #0F1B2D;
+    --muted: #56647A;
+    --rule: #D3DBE6;
+    --accent: #1F4FD8;
+    --accent-soft: rgba(31, 79, 216, 0.10);
+    --on-accent: #FFFFFF;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  body.dark {
+    --bg: #0A1729;
+    --surface: #10203A;
+    --ink: #EAF0FA;
+    --muted: #9DB0CE;
+    --rule: #1F3457;
+    --accent: #6C96FF;
+    --accent-soft: rgba(108, 150, 255, 0.16);
+    --on-accent: #0A1729;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; transition: background .35s ease, color .35s ease;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 16px 0; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mark { font-family: var(--serif); font-size: 22px; color: var(--ink); text-decoration: none; }
+  .top nav { display: flex; gap: 20px; align-items: center; font-size: 15px; }
+  .top nav a { color: var(--ink); text-decoration: none; opacity: .8; }
+  .top nav a:hover { opacity: 1; color: var(--accent); }
+  .theme {
+    border: 1px solid var(--rule); background: var(--surface); border-radius: 999px;
+    padding: 6px 12px; font-size: 14px; cursor: pointer;
+  }
+  .theme:hover { border-color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 80px 0 56px; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(46px, 8vw, 92px); line-height: .98; letter-spacing: -.02em; margin: 0 0 24px;
+  }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 12px 20px; border-radius: 8px; font-size: 16px; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--ink); background: transparent; color: var(--ink);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.solid:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  /* Pipeline explorer */
+  .explorer {
+    margin-top: 56px; background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 14px; padding: 28px; display: grid; gap: 24px;
+  }
+  .explorer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .explorer-head p { margin: 0; color: var(--muted); font-size: 15px; }
+  .ctrl {
+    border: 1px solid var(--rule); background: transparent; border-radius: 999px;
+    padding: 6px 14px; font-size: 14px; cursor: pointer; color: var(--ink);
+  }
+  .ctrl:hover { border-color: var(--accent); color: var(--accent); }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; position: relative; }
+  .stage {
+    border: 1px solid var(--rule); background: var(--bg); border-radius: 10px;
+    padding: 14px 10px; font-size: 15px; font-weight: 500; text-align: center; cursor: pointer;
+    transition: border-color .2s, background .2s, color .2s, transform .2s;
+  }
+  .stage:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .stage[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .flow { width: 100%; height: 44px; overflow: visible; }
+  .detail {
+    border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; min-height: 96px;
+  }
+  .detail h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 28px; }
+  .detail p { margin: 0; color: var(--muted); max-width: 680px; }
+  .detail-fade { animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Sections */
+  section { padding: 80px 0; border-top: 1px solid var(--rule); }
+  section h2 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 52px);
+    line-height: 1.08; letter-spacing: -.01em; margin: 0 0 14px;
+  }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 620px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .filter {
+    border: 1px solid var(--rule); background: var(--surface); border-radius: 999px;
+    padding: 7px 16px; font-size: 15px; cursor: pointer; color: var(--ink);
+    transition: all .2s;
+  }
+  .filter:hover { border-color: var(--accent); }
+  .filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* Skill explorer */
+  .skill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .skill {
+    font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+    transition: all .2s;
+  }
+  .skill:hover { border-color: var(--accent); }
+  .skill[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .hint { font-size: 14px; color: var(--muted); margin: -20px 0 28px; min-height: 22px; }
+
+  /* Projects */
+  .projects { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .projects { grid-template-columns: 1fr; } }
+  .project {
+    display: grid; gap: 26px; background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 16px; padding: 22px; transition: opacity .3s, transform .3s, border-color .3s, box-shadow .3s;
+  }
+  @media (min-width: 860px) { .project { grid-template-columns: 1.05fr 1fr; align-items: center; padding: 26px; } }
+  .project:hover { border-color: var(--accent); }
+  .project.hidden { display: none; }
+  .project.dim { opacity: .35; }
+  .project.match { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .shot {
+    display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule);
+    background: var(--bg); position: relative;
+  }
+  .shot svg { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .shot:hover svg { transform: scale(1.03); }
+  .shot::after {
+    content: "Open on GitHub"; position: absolute; right: 12px; bottom: 12px;
+    background: var(--ink); color: var(--bg); font-size: 13px; padding: 6px 10px; border-radius: 6px;
+    opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; pointer-events: none;
+  }
+  .shot.research::after { content: "Read the paper"; }
+  .shot:hover::after { opacity: 1; transform: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .project h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0 0 12px; }
+  .project h3 a { color: var(--ink); text-decoration: none; }
+  .project h3 a:hover { color: var(--accent); }
+  .project p { margin: 0 0 12px; }
+  .more { margin-top: 6px; }
+  .more summary { cursor: pointer; color: var(--accent); font-size: 15px; font-weight: 500; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "+ "; }
+  .more[open] summary::before { content: "− "; }
+  .more ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink); }
+  .more li { margin-bottom: 6px; }
+  .stack { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
+  .repo { font-size: 15px; font-weight: 500; margin: 14px 0 0; }
+
+  /* Forecast chart */
+  .chart-wrap { position: relative; margin-top: 4px; }
+  .chart-tip {
+    position: absolute; top: 8px; left: 8px; background: var(--ink); color: var(--bg);
+    font-size: 12px; padding: 6px 10px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .15s;
+  }
+  .chart-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+  /* Experience */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
+  .role { position: relative; padding: 0 0 36px; }
+  .role:last-child { padding-bottom: 0; }
+  .role::before {
+    content: ""; position: absolute; left: -26px; top: 7px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .role .when { font-size: 14px; color: var(--accent); font-weight: 500; }
+  .role h3 { font-size: 20px; font-weight: 600; margin: 4px 0 2px; }
+  .role .org { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+  .role ul { margin: 0; padding-left: 18px; }
+  .role li { margin-bottom: 6px; }
+
+  /* Skills chips (static grouping) */
+  .groups { display: grid; gap: 22px; }
+  @media (min-width: 720px) { .groups { grid-template-columns: 1fr 1fr; } }
+  .group h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+  .group .skill-row { margin: 0; }
+  .chip-static {
+    font-size: 14px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+  }
+
+  /* Achievements */
+  .awards { display: grid; gap: 14px; }
+  @media (min-width: 720px) { .awards { grid-template-columns: repeat(3, 1fr); } }
+  .award { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px; }
+  .award strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; margin-bottom: 6px; color: var(--accent); }
+  .award p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Education */
+  .edu { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 26px; }
+  .edu h3 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .edu p { margin: 0; color: var(--muted); }
+
+  /* Contact */
+  .contact { padding-bottom: 96px; }
+  .contact .big {
+    font-family: var(--serif); font-size: clamp(36px, 6vw, 68px); line-height: 1.05;
+    margin: 0 0 28px; letter-spacing: -.015em;
+  }
+  .copy {
+    display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .copy .email { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent); }
+  .copy button { font-size: 15px; }
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  footer { border-top: 1px solid var(--rule); padding: 24px 0; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 14px;
+    transition: all .3s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 720px) {
+    .top nav a.hide-sm { display: none; }
+    .stages { grid-template-columns: 1fr; }
+    .stage { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body class="dark">
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top" id="top">Nikhil K.</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="themeBtn" aria-label="Switch colour theme">Light</button>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Building reliable software, from APIs to user-facing applications.</h1>
+    <p class="lede">I'm Nikhil, a Software Development Engineer and Electronics and Communication Engineering student. I build web and mobile applications, Python workflows and REST API integrations, with a focus on reliable features, clean data and thoughtful testing.</p>
+    <div class="actions">
+      <a class="btn solid" href="#projects">See my projects</a>
+      <a class="btn" href="mailto:nikhil.vg14@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/NikhilVGK" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="explorer" aria-label="Interactive software development workflow">
+      <div class="explorer-head">
+        <p>Explore the stages behind building and maintaining reliable software.</p>
+        <button class="ctrl" id="flowBtn" aria-pressed="true">Pause flow</button>
+      </div>
+      <div class="stages" id="stages" role="group" aria-label="Pipeline stages"></div>
+      <svg class="flow" id="flow" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Filter by focus, or pick a skill to see where I used it. Click any image to open its repository.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter" aria-pressed="true" data-filter="all">All</button>
+      <button class="filter" aria-pressed="false" data-filter="backend">Backend</button>
+      <button class="filter" aria-pressed="false" data-filter="data">Data and ML</button>
+      <button class="filter" aria-pressed="false" data-filter="ai">AI</button>
+    </div>
+
+    <div class="skill-row" id="skillRow" aria-label="Filter by skill"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+
+    <div class="projects" id="projectList">
+
+      <article class="project" data-cats="backend" data-stack="Flutter Dart REST APIs">
+        <a class="shot" href="https://github.com/NikhilVGK" target="_blank" rel="noopener" aria-label="Open Nikhil's GitHub profile">
+          <svg viewBox="0 0 560 360" role="img" aria-label="Mobile learning application layout with course cards and navigation">
+            <rect width="560" height="360" fill="none"/>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#EAF0FA">
+              <rect x="150" y="28" width="260" height="304" rx="24" fill="#10203A" stroke="#6C96FF" stroke-width="2"/>
+              <rect x="170" y="55" width="220" height="42" rx="8" fill="#1F4FD8"/>
+              <text x="280" y="81" text-anchor="middle" fill="#FFFFFF">Course Connect</text>
+              <rect x="170" y="116" width="220" height="58" rx="8" fill="#1B3154" stroke="#6C96FF"/>
+              <text x="188" y="140">Course overview</text><text x="188" y="159" fill="#9DB0CE" font-size="12">Learning dashboard</text>
+              <rect x="170" y="188" width="220" height="48" rx="8" fill="#1B3154" stroke="#6C96FF"/>
+              <text x="188" y="217">Course content</text>
+              <rect x="170" y="250" width="220" height="48" rx="8" fill="#1B3154" stroke="#6C96FF"/>
+              <text x="188" y="279">Student resources</text>
+            </g>
+            <text x="30" y="340" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#9DB0CE">Reusable Flutter UI and course-content integration</text>
+          </svg>
+        </a>
+        <div>
+          <div class="tags"><span class="tag">Mobile</span><span class="tag">Frontend</span></div>
+          <h3><a href="https://github.com/NikhilVGK" target="_blank" rel="noopener">Course Connect — Mobile Learning Platform</a></h3>
+          <p>A Flutter-based mobile application that brings course-related information into a unified student-facing interface. Built with reusable UI components, structured screens and integrated course-content retrieval.</p>
+          <details class="more">
+            <summary>What I built</summary>
+            <ul>
+              <li>Created reusable Flutter UI components and structured screens for a consistent navigation experience.</li>
+              <li>Integrated course-content retrieval into the application workflow.</li>
+              <li>Connected API-sourced information to the relevant UI components for consistent presentation across mobile screens.</li>
+            </ul>
+          </details>
+          <p class="stack">Flutter, Dart, REST APIs</p>
+          <p class="repo"><a href="https://github.com/NikhilVGK" target="_blank" rel="noopener">View GitHub profile</a></p>
+        </div>
+      </article>
+
+      <article class="project" data-cats="backend data" data-stack="Node.js REST APIs Python BeautifulSoup">
+        <a class="shot" href="https://github.com/NikhilVGK/agrihealth-educational-aggregator" target="_blank" rel="noopener" aria-label="Open the AgriHealth and Educational Aggregator repository on GitHub">
+          <svg viewBox="0 0 560 360" role="img" aria-label="Diagram of client apps, an API gateway, an image classifier and content ETL">
+            <rect width="560" height="360" fill="none"/>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#EAF0FA">
+              <rect x="30" y="140" width="130" height="60" rx="8" fill="#10203A" stroke="#6C96FF"/><text x="95" y="175" text-anchor="middle">Client apps</text>
+              <rect x="215" y="140" width="130" height="60" rx="8" fill="#1F4FD8"/><text x="280" y="175" text-anchor="middle" fill="#FFFFFF">API gateway</text>
+              <rect x="400" y="80" width="130" height="60" rx="8" fill="#10203A" stroke="#6C96FF"/><text x="465" y="115" text-anchor="middle">Image classifier</text>
+              <rect x="400" y="210" width="130" height="60" rx="8" fill="#10203A" stroke="#6C96FF"/><text x="465" y="245" text-anchor="middle">Content ETL</text>
+            </g>
+            <g stroke="#1F4FD8" stroke-width="2" fill="none">
+              <line x1="160" y1="170" x2="213" y2="170"/><line x1="345" y1="160" x2="398" y2="115"/><line x1="345" y1="180" x2="398" y2="235"/>
+            </g>
+            <text x="30" y="330" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#9DB0CE">Image routing, AI services and aggregated content</text>
+          </svg>
+        </a>
+        <div>
+          <div class="tags"><span class="tag">Backend</span><span class="tag">Data</span></div>
+          <h3><a href="https://github.com/NikhilVGK/agrihealth-educational-aggregator" target="_blank" rel="noopener">AgriHealth — AI-Enabled Healthcare Platform</a></h3>
+          <p>Developed Node.js backend services and REST API integrations for an AI-enabled healthcare platform, connecting an image-classification model with application workflows. Designed API-routing and image-processing flows to coordinate data exchange between client applications and AI services.</p>
+          <details class="more">
+            <summary>What I built</summary>
+            <ul>
+              <li>Node.js backend services and REST API integrations for the healthcare platform.</li>
+              <li>Image-processing and API-routing workflows that manage data exchange between client apps and AI services.</li>
+              <li>Structured service-side request and response handling to make model outputs available to the application.</li>
+            </ul>
+          </details>
+          <p class="stack">Python, Node.js, REST APIs, BeautifulSoup</p>
+          <p class="repo"><a href="https://github.com/NikhilVGK/agrihealth-educational-aggregator" target="_blank" rel="noopener">View repository on GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="project" data-cats="data ai" data-stack="Python PyTorch Temporal Fusion Transformer Sentiment Embeddings Small Language Models">
+        <a class="shot research" href="https://ieeexplore.ieee.org/document/11708925" target="_blank" rel="noopener" aria-label="Read the research paper on IEEE Xplore">
+          <svg viewBox="0 0 560 360" role="img" aria-label="Line chart of an illustrative sales forecast with an uncertainty band">
+            <rect width="560" height="360" fill="none"/>
+            <g stroke="#1F3457"><line x1="40" y1="60" x2="530" y2="60"/><line x1="40" y1="150" x2="530" y2="150"/><line x1="40" y1="240" x2="530" y2="240"/></g>
+            <line x1="40" y1="310" x2="530" y2="310" stroke="#9DB0CE"/>
+            <path d="M40,230 C100,200 140,250 190,210 S280,160 330,170 S430,110 530,90 L530,130 C430,150 330,205 280,200 S140,290 40,270 Z" fill="#1F4FD8" fill-opacity="0.12"/>
+            <path d="M40,250 C100,220 140,265 190,230 S280,185 330,190 S430,130 530,112" fill="none" stroke="#1F4FD8" stroke-width="3"/>
+            <path d="M40,262 C100,236 140,250 190,226 S280,200 330,206 S430,150 530,118" fill="none" stroke="#9DB0CE" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <text x="40" y="340" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#9DB0CE">Probabilistic forecast with sentiment features</text>
+          </svg>
+        </a>
+        <div>
+          <div class="tags"><span class="tag">Data</span><span class="tag">AI</span></div>
+          <h3><a href="https://ieeexplore.ieee.org/document/11708925" target="_blank" rel="noopener">Hybrid Predictive Sales Forecasting with Aspect-Based Review Analysis</a></h3>
+          <p>A forecasting architecture that combines 384-dimensional aspect-based sentiment embeddings with a Temporal Fusion Transformer to produce probabilistic sales forecasts. The work was co-authored and presented at the NLPI 2026 International Conference, and published on IEEE Xplore.</p>
+          <details class="more">
+            <summary>What I built</summary>
+            <ul>
+              <li>Forecasting architecture combining aspect-based sentiment embeddings with a Temporal Fusion Transformer.</li>
+              <li>Fine-tuned small language-model backbones for domain-specific sentiment extraction.</li>
+              <li>Contributed to model validation, unit testing and error logging.</li>
+            </ul>
+          </details>
+          <p class="stack">Python, PyTorch, Temporal Fusion Transformer, Aspect-Based Sentiment Analysis, Small Language Models, Sentiment Embeddings</p>
+          <p class="repo"><a href="https://ieeexplore.ieee.org/document/11708925" target="_blank" rel="noopener">Read the research paper</a></p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">Technologies and engineering practices from my coursework, internships and projects.</p>
+    <div class="groups">
+      <div class="group"><h4>Languages</h4><div class="skill-row"><span class="chip-static skill-plain">Python</span><span class="chip-static skill-plain">Java</span><span class="chip-static skill-plain">JavaScript</span><span class="chip-static skill-plain">SQL</span><span class="chip-static skill-plain">C++</span></div></div>
+      <div class="group"><h4>Frontend and Mobile</h4><div class="skill-row"><span class="chip-static skill-plain">React</span><span class="chip-static skill-plain">Next.js (familiarity)</span><span class="chip-static skill-plain">Flutter</span><span class="chip-static skill-plain">React Native (familiarity)</span><span class="chip-static skill-plain">HTML</span><span class="chip-static skill-plain">CSS</span></div></div>
+      <div class="group"><h4>Backend and APIs</h4><div class="skill-row"><span class="chip-static skill-plain">Node.js</span><span class="chip-static skill-plain">FastAPI</span><span class="chip-static skill-plain">REST APIs</span><span class="chip-static skill-plain">API Integration</span><span class="chip-static skill-plain">Webhooks</span></div></div>
+      <div class="group"><h4>Databases</h4><div class="skill-row"><span class="chip-static skill-plain">PostgreSQL</span><span class="chip-static skill-plain">Relational Data Modelling</span><span class="chip-static skill-plain">NoSQL (fundamentals)</span></div></div>
+      <div class="group"><h4>Cloud and Tools</h4><div class="skill-row"><span class="chip-static skill-plain">AWS</span><span class="chip-static skill-plain">Docker</span><span class="chip-static skill-plain">Git</span><span class="chip-static skill-plain">GitHub</span><span class="chip-static skill-plain">Application Deployment (fundamentals)</span></div></div>
+      <div class="group"><h4>Software Engineering</h4><div class="skill-row"><span class="chip-static skill-plain">System Design Fundamentals</span><span class="chip-static skill-plain">Scalable Application Concepts</span><span class="chip-static skill-plain">Debugging</span><span class="chip-static skill-plain">Unit Testing</span><span class="chip-static skill-plain">Integration Testing</span><span class="chip-static skill-plain">Pytest</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p class="sub">Software development and data analysis internships.</p>
+    <div class="timeline">
+      <div class="role">
+        <div class="when">July 2026 – December 2026</div>
+        <h3>Software Development Engineer Intern</h3>
+        <p class="org">Tata Capital, Hyderabad, India (Remote)</p>
+        <ul>
+          <li>Developed Python-based backend components for internal application workflows, implementing request-processing and data-handling logic and integrating components with existing services.</li>
+          <li>Worked with REST API workflows by validating request inputs and response outputs, handling edge cases and checking data exchanged between application components.</li>
+          <li>Contributed to feature testing, debugging and troubleshooting across backend workflows; used structured validation and test cases to investigate defects and verify fixes.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="when">May 2026 – July 2026</div>
+        <h3>Data Analyst / Business Planning Intern</h3>
+        <p class="org">KIMS Hospitals, Hyderabad, India (On-site)</p>
+        <ul>
+          <li>Extracted, cleaned and transformed multi-source hospital financial and operational datasets using SQL, with data profiling, validation and quality checks.</li>
+          <li>Developed Power BI dashboards to monitor operational KPIs, visualize revenue trends and analyse budget variances.</li>
+          <li>Handled sensitive operational and financial information with careful data-governance, confidentiality and access practices.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Achievements</h2>
+    <div class="awards">
+      <div class="award"><strong>Published</strong><p>Co-authored a research paper presented at the NLPI 2026 International Conference and published on IEEE Xplore.</p></div>
+      <div class="award"><strong>Top 20</strong><p>Finished in the top 20 of 200+ teams at the BITS Hyderabad Hackathon.</p></div>
+      <div class="award"><strong>Leadership</strong><p>Badminton Coordinator, leading event planning and team coordination.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>Indian Institute of Information Technology, Pune</h3>
+      <p>B.Tech, Electronics and Communication Engineering, 2023–2027</p>
+      <p style="margin-top:12px">Data Structures and Algorithms, Database Systems, Operating Systems, Machine Learning, Artificial Intelligence, Probability and Statistics</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p class="big">Let's build useful, reliable software.</p>
+    <div class="copy">
+      <a class="email" href="mailto:nikhil.vg14@gmail.com">nikhil.vg14@gmail.com</a>
+      <button class="ctrl" id="copyBtn">Copy email</button>
+    </div>
+    <div class="contact-links">
+      <a class="btn" href="https://github.com/NikhilVGK" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/nikhil-venkata-ganesh-konatham-378b9a29a" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="tel:+917093079244">+91 7093079244</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Hyderabad, India</span>
+    <span>Built by Nikhil</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* ---------- Theme ---------- */
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark');
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  });
+
+  /* ---------- Toast ---------- */
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    const email = 'nikhil.vg14@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast('Email copied');
+    } catch (err) {
+      showToast(email);
+    }
+  });
+
+  /* ---------- Pipeline explorer ---------- */
+  const stages = [
+    { name: 'Understand', title: 'Understand the requirement', text: 'Start by understanding the feature, its inputs and expected outputs. Break the work into clear application and API responsibilities.' },
+    { name: 'Build', title: 'Build the feature', text: 'Develop application components and backend workflows using tools such as JavaScript, Python, Node.js, React and Flutter.' },
+    { name: 'Integrate', title: 'Integrate services', text: 'Connect client applications with REST APIs and supporting services, keeping request handling and data exchange consistent.' },
+    { name: 'Validate', title: 'Test and debug', text: 'Validate inputs and outputs, cover edge cases, investigate defects and verify fixes with structured test cases.' },
+    { name: 'Deliver', title: 'Deliver reliably', text: 'Refine the workflow, document integration issues and collaborate with the team to support stable software releases.' }
+  ];
+  const stagesEl = document.getElementById('stages');
+  const detailEl = document.getElementById('detail');
+  const flowBtn = document.getElementById('flowBtn');
+  const flowSvg = document.getElementById('flow');
+
+  let activeIndex = 0;
+  function renderDetail(i) {
+    const s = stages[i];
+    detailEl.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'detail-fade';
+    const h = document.createElement('h3'); h.textContent = s.title;
+    const p = document.createElement('p'); p.textContent = s.text;
+    wrap.append(h, p);
+    detailEl.appendChild(wrap);
+  }
+  function setActive(i) {
+    activeIndex = i;
+    stagesEl.querySelectorAll('.stage').forEach((b, idx) => {
+      b.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+    });
+    renderDetail(i);
+  }
+  stages.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'stage';
+    b.type = 'button';
+    b.textContent = s.name;
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => setActive(i));
+    stagesEl.appendChild(b);
+  });
+  setActive(0);
+
+  // Animated dots travelling along the connectors (SMIL, pausable)
+  const NS = 'http://www.w3.org/2000/svg';
+  // Path across the full width, one dot per segment with staggered starts
+  const fullPath = 'M20,22 L980,22';
+  for (let k = 0; k < 3; k++) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', '5');
+    c.style.fill = 'var(--accent)';
+    c.setAttribute('class', 'dot');
+    const am = document.createElementNS(NS, 'animateMotion');
+    am.setAttribute('dur', '3.6s');
+    am.setAttribute('repeatCount', 'indefinite');
+    am.setAttribute('begin', `${-k * 1.2}s`);
+    am.setAttribute('path', fullPath);
+    c.appendChild(am);
+    flowSvg.appendChild(c);
+  }
+  const trackLine = document.createElementNS(NS, 'line');
+  trackLine.setAttribute('x1', '20'); trackLine.setAttribute('y1', '22');
+  trackLine.setAttribute('x2', '980'); trackLine.setAttribute('y2', '22');
+  trackLine.setAttribute('stroke', 'currentColor'); trackLine.setAttribute('stroke-opacity', '0.18');
+  trackLine.setAttribute('stroke-width', '2');
+  flowSvg.insertBefore(trackLine, flowSvg.firstChild);
+
+  let playing = true;
+  flowBtn.addEventListener('click', () => {
+    playing = !playing;
+    if (playing) { flowSvg.unpauseAnimations(); } else { flowSvg.pauseAnimations(); }
+    flowBtn.textContent = playing ? 'Pause flow' : 'Play flow';
+    flowBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    flowSvg.pauseAnimations();
+    playing = false;
+    flowBtn.textContent = 'Play flow';
+    flowBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  /* ---------- Project filters and skill explorer ---------- */
+  const projects = Array.from(document.querySelectorAll('.project'));
+  const filterBtns = Array.from(document.querySelectorAll('.filter'));
+  const skillRow = document.getElementById('skillRow');
+  const hint = document.getElementById('hint');
+
+  let activeFilter = 'all';
+  let activeSkill = null;
+
+  // Build skill chips from the stack data on each project
+  const skillSet = new Set();
+  const skillMap = {
+    'Flutter': 'Flutter', 'Dart': 'Dart', 'REST': 'REST APIs',
+    'Node.js': 'Node.js', 'Python': 'Python', 'BeautifulSoup': 'BeautifulSoup',
+    'PyTorch': 'PyTorch', 'Temporal': 'Temporal Fusion Transformer', 'Sentiment': 'Sentiment embeddings',
+    'Small': 'Small language models'
+  };
+  projects.forEach(p => {
+    const stack = p.dataset.stack;
+    Object.keys(skillMap).forEach(k => { if (stack.includes(k)) skillSet.add(skillMap[k]); });
+  });
+  const skillList = Array.from(skillSet).sort();
+  skillList.forEach(name => {
+    const b = document.createElement('button');
+    b.className = 'skill';
+    b.type = 'button';
+    b.textContent = name;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      activeSkill = (activeSkill === name) ? null : name;
+      skillRow.querySelectorAll('.skill').forEach(x => x.setAttribute('aria-pressed', x.textContent === activeSkill ? 'true' : 'false'));
+      apply();
+    });
+    skillRow.appendChild(b);
+  });
+
+  function matchesSkill(p, name) {
+    const stack = p.dataset.stack;
+    return Object.keys(skillMap).some(k => skillMap[k] === name && stack.includes(k));
+  }
+
+  function apply() {
+    let visibleCount = 0;
+    projects.forEach(p => {
+      const cats = p.dataset.cats.split(' ');
+      const catOk = activeFilter === 'all' || cats.includes(activeFilter);
+      p.classList.toggle('hidden', !catOk);
+      p.classList.remove('dim', 'match');
+      if (catOk) visibleCount++;
+      if (activeSkill && catOk) {
+        if (matchesSkill(p, activeSkill)) p.classList.add('match');
+        else p.classList.add('dim');
+      }
+    });
+    if (activeSkill) {
+      const n = projects.filter(p => matchesSkill(p, activeSkill)).length;
+      hint.textContent = `${activeSkill} appears in ${n} ${n === 1 ? 'project' : 'projects'}. Click it again to clear.`;
+    } else {
+      hint.textContent = visibleCount === 0 ? 'No projects in this filter.' : '';
+    }
+  }
+
+  filterBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      activeFilter = b.dataset.filter;
+      filterBtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      apply();
+    });
+  });
+
+  /* ---------- Illustrative forecast tooltip (inside research card) ---------- */
+  // Adds a hover readout to the forecast chart. Values are illustrative, not real data.
+  document.querySelectorAll('.research').forEach(a => {
+    const svg = a.querySelector('svg');
+    const tip = document.createElement('div');
+    tip.className = 'chart-tip';
+    tip.textContent = 'Illustrative forecast';
+    a.style.position = 'relative';
+    a.appendChild(tip);
+    svg.addEventListener('mousemove', (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const x = ((ev.clientX - rect.left) / rect.width) * 560;
+      const pct = Math.max(0, Math.min(1, (x - 40) / 490));
+      const month = Math.round(pct * 11) + 1;
+      tip.textContent = `Month ${month}: forecast with uncertainty band`;
+      tip.style.opacity = 1;
+    });
+    svg.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
